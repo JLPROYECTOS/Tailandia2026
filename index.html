@@ -330,7 +330,7 @@ if ('serviceWorker' in navigator) {
   </div>
 </div>
 <main class="wrap" id="app"></main>
-<footer class="wrap">Los horarios con “~” son aproximados. Confirmad siempre las recogidas con cada proveedor.<span class="ver">Versión 1127.02</span></footer>
+<footer class="wrap">Los horarios con “~” son aproximados. Confirmad siempre las recogidas con cada proveedor.<span class="ver">Versión 1129.01</span></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1158,7 +1158,8 @@ function renderCash(){
   const sumTours = CASH.reduce((t, c) => t + c.a, 0);
   const pendTours = CASH.filter(c => !state.cash.has(c.id)).reduce((t, c) => t + c.a, 0);
   const dsum = DAILY.reduce((t, c) => t + c.a, 0), marg = Math.round(dsum * DAILY_MARGIN / 100) * 100, sumStay = dsum + marg;
-  const cash = sumTours + sumStay, all = sumPaid + cash;
+  const spent = state.gastos.reduce((t, g) => t + (g.amt || 0), 0), stayLeft = sumStay - spent;
+  const cash = sumTours + Math.max(0, stayLeft), all = sumPaid + sumTours + sumStay;
   const pct = n => (n / all * 100).toFixed(1) + '%';
   const C = {paid:'var(--jade)', tours:'var(--gold)', stay:'var(--blue)'};
   const amt = (n, eurTxt) => '<span style="margin-left:auto;text-align:right;white-space:nowrap"><b>' + thb(n) + '</b><br><small class="meta">' + (eurTxt || toE(n)) + '</small></span>';
@@ -1174,14 +1175,14 @@ function renderCash(){
     '<div class="box"><div class="pin" style="border:0;padding:16px 14px">' +
       '<small class="meta" style="display:block">Efectivo que necesitáis para el viaje</small>' +
       '<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="big">' + fmtNum(cash) + '</span><b>THB</b><span style="font-size:1.25rem;font-weight:700;color:var(--jade)">' + toE(cash) + '</span></div>' +
-      '<small class="meta" style="display:block;margin-top:2px">= lo que falta pagar de excursiones + lo de estar allí</small>' +
+      '<small class="meta" style="display:block;margin-top:2px">= excursiones por pagar + lo que os queda para estar allí</small>' +
       '<div style="display:flex;height:16px;border-radius:999px;overflow:hidden;margin:14px 0 6px;background:var(--surface2)" role="img" aria-label="Reparto del gasto total">' +
         '<i style="width:' + pct(sumPaid) + ';background:' + C.paid + '"></i><i style="width:' + pct(sumTours) + ';background:' + C.tours + '"></i><i style="width:' + pct(sumStay) + ';background:' + C.stay + '"></i></div>' +
       '<small class="meta" style="display:block">Gasto total en Tailandia: <b style="color:var(--ink)">' + thb(all) + ' · ' + toE(all) + '</b></small>' +
       '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px">' +
         tile(C.paid, '✅', 'Ya pagado', sumPaid, 'Vuelos, hoteles y señales', PAID.every(c => c.eur != null) ? fmtNum(Math.round(PAID.reduce((t, c) => t + c.eur, 0) * 100) / 100) + ' €' : null) +
         tile(C.tours, '🎟️', 'Falta pagar excursiones', sumTours, 'En efectivo allí') +
-        tile(C.stay, '🍜', 'Para estar allí', sumStay, 'Comida, motos, masajes…') +
+        tile(C.stay, '🍜', 'Para estar allí (os queda)', stayLeft, spent > 0 ? 'Gastado ' + fmtNum(Math.round(spent)) + ' de ' + fmtNum(sumStay) : 'Comida, motos, masajes…') +
       '</div>' +
       '<p class="meta" style="margin:12px 0 0">' + (approx ? 'Euros aproximados a 37 THB por 1 € (21 nov). Poned vuestro cambio en «Dinero con el que contáis» y se recalcula todo.' : 'Euros calculados con vuestro cambio: ' + esc(String(state.rate)) + ' THB por 1 €.') + '</p>' +
     '</div></div>' +
@@ -1199,7 +1200,9 @@ function renderCash(){
     '<p class="meta">Las entradas de los templos son precios orientativos. El depósito del hotel os lo devuelven al salir.</p>' +
 
     /* ---- 3. Para estar allí ---- */
-    head(C.stay, '🍜 Para estar allí', sumStay) +
+    head(C.stay, '🍜 Para estar allí · os queda', stayLeft) +
+    '<div class="check" style="cursor:default"><span class="t"><b>Gastado hasta ahora</b><span>Suma de todo lo apuntado en «Dinero» (efectivo y tarjeta), sobre ' + thb(sumStay) + ' estimados</span></span>' + amt(spent) + '</div>' +
+    (stayLeft < 0 ? '<div class="warn">Os habéis pasado de lo estimado en <b>' + thb(-stayLeft) + '</b>.</div>' : '') +
     '<p class="lead" style="margin-top:0">Estimación para los dos: comida, masajes, motos, transporte, regalos y gastos varios. En zonas turísticas puede costar algo más.</p>' +
     DAILY.map(c => line(c, c.a)).join('') +
     '<div class="check" style="cursor:default"><span class="t"><b>Margen de imprevistos</b><span>10 % de lo anterior</span></span>' + amt(marg) + '</div>' +
