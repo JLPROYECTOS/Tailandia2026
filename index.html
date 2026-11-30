@@ -330,7 +330,7 @@ if ('serviceWorker' in navigator) {
   </div>
 </div>
 <main class="wrap" id="app"></main>
-<footer class="wrap">Los horarios con “~” son aproximados. Confirmad siempre las recogidas con cada proveedor.<span class="ver">Versión 1130.02</span></footer>
+<footer class="wrap">Los horarios con “~” son aproximados. Confirmad siempre las recogidas con cada proveedor.<span class="ver">Versión 1130.03</span></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -623,7 +623,7 @@ const DAYS = [
     {t:'Noche', icon:'🎒', cat:'otros', title:'Preparar la mochila de Khao Sok', sum:'De vuelta en el hotel',
      det:['<ul><li>Bañador y toalla, gafas de sol, gorra, calzado cómodo, chubasquero, repelente, efectivo, funda impermeable para el móvil y una foto del pasaporte.</li><li>Una prenda de manga larga para el aire acondicionado y las tardes en el lago.</li><li>Comprad ahora un desayuno en el 7-Eleven por si mañana no desayunáis en el 8.98.</li></ul>']},
    ]},
- { key:'2026-12-03', short:'Jue', num:'3', date:'Jueves 3 de diciembre', title:'Khao Sok, noche en un resort flotante', city:'krabi', scene:'lake', wx:'krabi', wxNote:'Khao Sok está tierra adentro, así que la previsión de Ao Nang es solo orientativa. Las mareas de abajo son las de la costa de Ao Nang.',
+ { key:'2026-12-03', short:'Jue', num:'3', date:'Jueves 3 de diciembre', title:'Khao Sok, noche en un resort flotante', city:'krabi', scene:'lake', wx:'krabi', wxNote:'Khao Sok está tierra adentro: la previsión de arriba es la de Ao Nang. Para Khao Sok (30 nov): de 22 a 29 °C, parcialmente nublado, lluvia 20 %. Las mareas de abajo son las de la costa de Ao Nang.',
    sleep:'Cabaña en el resort flotante de Khao Sok', sum:'Excursión de 2 días con Olé Tours. El hotel de Ao Nang sigue reservado.',
    items:[
     {t:'Ayer', icon:'🛒', cat:'comida', title:'Comprar el desayuno en el 7-Eleven', sum:'Por si el 8.98 no abre a las 7:00',
@@ -647,7 +647,7 @@ const DAYS = [
     {t:'Noche', icon:'🛖', cat:'hotel', title:'Cabaña con ventilador en el resort flotante', sum:'1 noche (el ejemplo de cabaña puede variar ligeramente)',
      det:['<ul><li>Contacto de Olé Tours: 092-579-2007 o info@oletoursamui.com. El WhatsApp es la forma más rápida.</li></ul>']}
    ]},
- { key:'2026-12-04', short:'Vie', num:'4', date:'Viernes 4 de diciembre', title:'Vuelta de Khao Sok y tarde libre', city:'krabi', scene:'lake', variant:1, wx:'krabi', wxNote:'Khao Sok está tierra adentro, así que la previsión de Ao Nang es solo orientativa.',
+ { key:'2026-12-04', short:'Vie', num:'4', date:'Viernes 4 de diciembre', title:'Vuelta de Khao Sok y tarde libre', city:'krabi', scene:'lake', variant:1, wx:'krabi', wxNote:'Khao Sok está tierra adentro: la previsión de arriba es la de Ao Nang. Para Khao Sok (30 nov): de 22 a 30 °C, nublado, lluvia 40 %.',
    sleep:'Krabi Tipa Resort, Ao Nang (noche 5 de 7)', sum:'Regreso de Khao Sok, moto y cena en Khaothong Hill.',
    items:[
     {t:'~09:00', icon:'⛴️', cat:'trayecto', title:'Salida del resort flotante', sum:'Entre las 9:00 y las 9:30. Confirmad la hora por la mañana.',
@@ -1274,7 +1274,15 @@ const CLIMA = {
     live:[['Previsión a 14 días','https://www.timeanddate.com/weather/thailand/krabi/ext'],['Mapa de lluvia y viento','https://www.windy.com/?8.03,98.82,9'],['Mareas actualizadas','https://www.tide-forecast.com/locations/Krabi/forecasts/latest']]}
 };
 /* Previsión exacta por día. Se rellena cuando haya previsión fiable: {'2026-11-27':{hi:33,lo:25,desc:'Soleado',rain:'10 %',wind:'10 km/h'}} */
-const FORECAST = {'2026-11-27':{lo:24,hi:33,rain:'lluvia 5 %'},'2026-11-28':{lo:24,hi:32,rain:'lluvia 10 %'}};
+/* Previsión consultada el 30 nov (Bangkok y Ao Nang). */
+const FORECAST = {'2026-11-27':{lo:24,hi:33,rain:'lluvia 5 %'},'2026-11-28':{lo:24,hi:32,rain:'lluvia 10 %'},
+ '2026-11-30':{lo:24,hi:31,desc:'llovizna',rain:'lluvia 35 %'},
+ '2026-12-01':{lo:26,hi:31,desc:'llovizna',rain:'lluvia 35 %'},
+ '2026-12-02':{lo:26,hi:32,desc:'tormentas',rain:'lluvia 35 %'},
+ '2026-12-03':{lo:26,hi:31,desc:'tormentas',rain:'lluvia 35 %'},
+ '2026-12-04':{lo:26,hi:31,desc:'tormentas',rain:'lluvia 45 %'},
+ '2026-12-05':{lo:26,hi:32,desc:'tormentas',rain:'lluvia 25 %'},
+ '2026-12-06':{lo:26,hi:32,desc:'parcialmente nublado',rain:'lluvia 30 %'}};
 /* Pleamares (H) y bajamares (L) de Ao Nang, hora local. Altura en pies. Fuente: SeaTemperatu.re (no válido para navegar). */
 const TIDES = {
  '2026-11-29':[['H','01:17',9.8],['L','07:50',2.0],['H','14:02',8.2],['L','19:52',3.2]],
