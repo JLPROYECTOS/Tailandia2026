@@ -330,7 +330,7 @@ if ('serviceWorker' in navigator) {
   </div>
 </div>
 <main class="wrap" id="app"></main>
-<footer class="wrap">Los horarios con “~” son aproximados. Confirmad siempre las recogidas con cada proveedor.<span class="ver">Versión 1129.01</span></footer>
+<footer class="wrap">Los horarios con “~” son aproximados. Confirmad siempre las recogidas con cada proveedor.<span class="ver">Versión 1130.01</span></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -559,7 +559,7 @@ const DAYS = [
     {t:'17:30', icon:'🛂', cat:'otros', title:'Seguridad directa', sum:'Con la tarjeta digital y sin equipaje que facturar, de 17:30 a 18:10',
      det:['<ul><li>Entráis directamente al control de seguridad doméstico.</li></ul>']},
     {t:'18:10', icon:'🚪', cat:'vuelo', title:'Embarque', sum:'Llegáis a la puerta justo a tiempo'},
-    {t:'18:40', icon:'✈️', cat:'vuelo', title:'Despegue del VZ344 a Krabi', sum:'Thai VietJet. Llegada a las 20:10.', refs:[['Reserva','EFW5T2']]},
+    {t:'18:40', icon:'✈️', cat:'vuelo', title:'Despegue del VZ344 a Krabi', sum:'Thai VietJet. Embarque 17:55, asientos 15C (Nuria) y 15D (José Luis). Llegada a las 20:10.', refs:[['Reserva','EFW5T2']], links:[{l:'Pase de embarque (en el correo de Nuria)',url:'https://mail.google.com/mail/?authuser=nuriaegeaperez@gmail.com#all/thread-f:1883239132814036072',icon:'🎟️'}]},
     {t:'~20:30', icon:'🚕', cat:'trayecto', title:'Aeropuerto de Krabi al hotel', sum:'No hay traslado reservado',
      det:['<ul><li>El correo no incluye ningún traslado. Mirad opciones de taxi, minibús o Grab al salir.</li><li>Una duración razonable es de unos 40 min hasta Ao Nang (estimación).</li></ul>'],
      routes:[R('Aeropuerto de Krabi al Krabi Tipa',L.KBV,L.TIPA,'driving')]},
@@ -757,7 +757,7 @@ const CATS = [['todo','Todo'],['vuelo','✈️ Vuelos'],['trayecto','🚕 Trayec
 const RES = [
  {g:'Vuelos', items:[
   {ic:'✈️', t:'E9845 Madrid a Bangkok', m:'Jue 26 nov, 21:45 a vie 27 nov, 15:30', links:[{l:'Recibo de la reserva (PDF en Drive)',url:'https://drive.google.com/file/d/1t2C1v1arerIaBwQSXe-ystJKjLvtkjHq/view',icon:'📄'}],refs:[['Reserva','1FN52O']], det:['Iberojet. Directo, turista. Equipaje de mano de 8 kg, sin maleta facturada (el recibo menciona «first extra bag 23 kg»: sin confirmar).','Asientos: Nuria 29G, Jose Luis 29D. Cambio de asiento de Jose Luis: 34 €, pagado el 25 nov.','Billetes: Nuria 7835462120437, Jose Luis 7835462120438.']},
-  {ic:'✈️', t:'VZ344 Bangkok a Krabi', m:'Lun 30 nov, 18:40 a 20:10', refs:[['Reserva','EFW5T2']], det:['Thai VietJet. Bulto de mano de 5 kg (23 × 36 × 56 cm). Sin maleta facturada.']},
+  {ic:'✈️', t:'VZ344 Bangkok a Krabi', m:'Lun 30 nov, 18:40 a 20:10', refs:[['Reserva','EFW5T2']], det:['Thai VietJet. Bulto de mano de 5 kg (23 × 36 × 56 cm). Sin maleta facturada.','<b>Pase de embarque:</b> Nuria asiento 15C, José Luis asiento 15D. Embarque a las 17:55; la puerta cierra 15 min antes de la salida. La puerta aún no figura («unknown»): mirad las pantallas.'], links:[{l:'Pase de embarque (en el correo de Nuria)',url:'https://mail.google.com/mail/?authuser=nuriaegeaperez@gmail.com#all/thread-f:1883239132814036072',icon:'🎟️'}]},
   {ic:'✈️', t:'VZ341 Krabi a Bangkok', m:'Lun 7 dic, 09:00 a 10:25', refs:[['Reserva','EFW5T2']], det:['Thai VietJet. Bulto de mano de 5 kg. Sin maleta facturada.']},
   {ic:'✈️', t:'AZ759 Bangkok a Roma', m:'Lun 7 dic, 12:15 a 18:55', refs:[['Reserva','YK7MO8'],['Localizador','JJWPEH']], links:[{l:'Reserva ITA (PDF en Drive)',url:'https://drive.google.com/file/d/1akjJ3NSzxgFRUh3_v3cbR-m4tzcuvBHN/view',icon:'📄'}],det:['ITA Airways. Bulto de mano de 8 kg (23 × 40 × 55 cm).','Billetes: Nuria 0559262047605, Jose Luis 0559262047606.','Hay solo 1 h 50 min entre la llegada del VZ341 y este vuelo, en reservas separadas.']},
   {ic:'✈️', t:'AZ64 Roma a Madrid', m:'Lun 7 dic, 21:35 a mar 8 dic, 00:05', refs:[['Reserva','YK7MO8']], links:[{l:'Reserva ITA (PDF en Drive)',url:'https://drive.google.com/file/d/1akjJ3NSzxgFRUh3_v3cbR-m4tzcuvBHN/view',icon:'📄'}],det:['ITA Airways. La llegada cambió de las 00:10 a las 00:05.']}
@@ -835,7 +835,7 @@ const PREP = [
  {id:'p9', t:'Preguntar a Thalassa dónde os recogen en el tour James Bond', s:'info@thalassatour.com. El correo no lo indica.'},
  {id:'p10', t:'Mirar la página “Vijit Chao Phraya” el 27 nov', s:'Para confirmar dónde son los drones y las funciones de Wat Kalayanamit.'},
  {id:'p11', t:'Mirar la previsión del tiempo cuando falten unos 10 días', s:'Abrid la pestaña “Tiempo”: tiene los enlaces a la previsión en vivo de Bangkok y Krabi.'},
- {id:'p12', t:'Descargar el pase de embarque digital del VZ344 (lunes 30 nov)', s:'El plan del lunes depende de entrar directos al control de seguridad sin facturar.'},
+ {id:'p12', t:'Descargar el pase de embarque digital del VZ344 (lunes 30 nov)', s:'Ya lo tenéis (PDF en el correo de Nuria, asientos 15C y 15D). Guardadlo sin conexión en el móvil: el plan depende de entrar directos al control de seguridad sin facturar.'},
  {id:'p13', t:'Dar a Olé Tours nombre completo, sexo y pasaporte de los dos', s:'Lo piden para validar el seguro de accidentes de Khao Sok; sin ello pueden cancelar la reserva.'},
  {id:'p14', t:'Confirmar con Thalassa la recogida del tour James Bond', s:'La web dice las 8:45 en el Hotel Krabi Resort, pero vuestro correo no lo indica.'},
  {id:'p16', t:'Preparar el botiquín y marcarlo en “Cosas que llevar”', s:'La pestaña Salud tiene el inventario completo y las dolencias más frecuentes en Tailandia.'},
