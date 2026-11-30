@@ -330,7 +330,7 @@ if ('serviceWorker' in navigator) {
   </div>
 </div>
 <main class="wrap" id="app"></main>
-<footer class="wrap">Los horarios con “~” son aproximados. Confirmad siempre las recogidas con cada proveedor.<span class="ver">Versión 1130.03</span></footer>
+<footer class="wrap">Los horarios con “~” son aproximados. Confirmad siempre las recogidas con cada proveedor.<span class="ver">Versión 1130.04</span></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1371,6 +1371,10 @@ function tideChart(d, s){
   });
   return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Gráfico de la marea del día">' + g + '</svg>';
 }
+function wxIcon(f){
+  const t = f && f.desc ? f.desc : '';
+  return /torment/.test(t) ? '⛈️' : /llovizna/.test(t) ? '🌦️' : /lluvia/.test(t) ? '🌧️' : /parcial/.test(t) ? '⛅' : /nublado/.test(t) ? '☁️' : /despejado|soleado/.test(t) ? '☀️' : '🌤️';
+}
 function wxHTML(d, force){
   if (!d.wx) return '';
   const c = CLIMA[d.wx], s = sunInfo(d.key, c.lat, c.lon), mo = moonInfo(d.key);
@@ -1387,7 +1391,7 @@ function wxHTML(d, force){
   }
   inner += '<p class="meta">El sol, la luna y las mareas son cálculos astronómicos. La previsión del tiempo es la de arriba.</p><div class="routes">' + c.live.map(l => '<a class="route place" target="_blank" rel="noopener noreferrer" href="' + l[1] + '"><em>🌦️</em>' + l[0] + '</a>').join('') + '</div>';
   const sum = (f ? f.lo + ' a ' + f.hi + ' °C' : PEND) + ', sol de ' + fmtHour(s.rise) + ' a ' + fmtHour(s.set) + (ev ? ', mareas' : '');
-  return '<div class="box wx ' + (open ? 'open' : '') + '"><button class="head" aria-expanded="' + open + '" data-toggle="' + id + '"><span class="node c-visita" style="margin:0;flex:none">🌤️</span><span class="htxt"><span class="title">Tiempo, sol y mareas</span><span class="sum">' + sum + '</span></span><span class="chev" aria-hidden="true"></span></button><div class="panel"><div><div class="pin">' + inner + '</div></div></div></div>';
+  return '<div class="box wx ' + (open ? 'open' : '') + '"><button class="head" aria-expanded="' + open + '" data-toggle="' + id + '"><span class="node c-visita" style="margin:0;flex:none">' + wxIcon(f) + '</span><span class="htxt"><span class="title">Tiempo, sol y mareas</span><span class="sum">' + sum + '</span></span><span class="chev" aria-hidden="true"></span></button><div class="panel"><div><div class="pin">' + inner + '</div></div></div></div>';
 }
 function renderTiempo(){
   const daysTo = Math.ceil((Date.parse('2026-11-27T00:00:00+07:00') - Date.now()) / 864e5);
